@@ -126,8 +126,7 @@ export const SignInUp = () => {
     }
 
     if (isGlobalScope) {
-      // mauri: renamed from "Welcome to Twenty"
-      return t`Welcome to Mauri`;
+      return t`Welcome to Twenty`;
     }
 
     const workspaceName = workspacePublicData?.displayName;

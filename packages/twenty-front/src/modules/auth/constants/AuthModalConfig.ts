@@ -1,5 +1,5 @@
-import { AppPath } from 'twenty-shared/types';
 import { type ModalOverlay, type ModalSize } from 'twenty-ui/layout';
+import { AppPath } from 'twenty-shared/types';
 
 type AuthModalConfigType = {
   size: ModalSize;
@@ -18,7 +18,7 @@ export const AUTH_MODAL_CONFIG: {
   },
   [AppPath.BookCall]: {
     size: 'extraLarge',
-    overlay: 'dark',
+    overlay: 'transparent',
     showScrollWrapper: false,
   },
 };

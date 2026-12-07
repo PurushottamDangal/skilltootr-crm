@@ -12,11 +12,7 @@ const StyledModalBackdrop = styled.div<{
   background: ${({ overlay, isInContainer }) =>
     isInContainer || overlay === 'light'
       ? themeCssVariables.background.overlayTertiary
-      : overlay === 'dark'
-        ? themeCssVariables.background.overlayPrimary
-        : 'transparent'};
-  /* mauri: transparent overlay now renders no backdrop — allows beehive background to show */
-
+      : themeCssVariables.background.overlayPrimary};
   display: flex;
   height: 100%;
   justify-content: center;

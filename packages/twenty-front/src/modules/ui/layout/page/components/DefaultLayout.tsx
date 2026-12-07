@@ -6,32 +6,30 @@ import { FileUploadProvider } from '@/file-upload/components/FileUploadProvider'
 import { InformationBannerIsImpersonating } from '@/information-banner/components/impersonate/InformationBannerIsImpersonating';
 import { KeyboardShortcutMenu } from '@/keyboard-shortcut-menu/components/KeyboardShortcutMenu';
 import { LayoutCustomizationBar } from '@/layout-customization/components/LayoutCustomizationBar';
-import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
 import { AppNavigationDrawer } from '@/navigation/components/AppNavigationDrawer';
 import { MobileNavigationBar } from '@/navigation/components/MobileNavigationBar';
+import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
 import { useIsSettingsPage } from '@/navigation/hooks/useIsSettingsPage';
 import { OBJECT_SETTINGS_WIDTH } from '@/settings/data-model/constants/ObjectSettings';
 import { BackgroundMockNavigationDrawer } from '@/sign-in-background-mock/components/BackgroundMockNavigationDrawer';
-import { useShowFullscreen } from '@/ui/layout/fullscreen/hooks/useShowFullscreen';
-import { useShowAuthModal } from '@/ui/layout/hooks/useShowAuthModal';
-import { NAVIGATION_DRAWER_CONSTRAINTS } from '@/ui/layout/resizable-panel/constants/NavigationDrawerConstraints';
-import { useIsMobile } from '@/ui/utilities/responsive/hooks/useIsMobile';
-import { styled } from '@linaria/react';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { Suspense, lazy, useContext } from 'react';
-import { Outlet } from 'react-router-dom';
-import { ThemeContext, themeCssVariables } from 'twenty-ui/theme-constants';
-import { useScreenSize } from 'twenty-ui/utilities';
 
 const BackgroundMockPage = lazy(() =>
   import('@/sign-in-background-mock/components/BackgroundMockPage').then(
     (module) => ({ default: module.BackgroundMockPage }),
   ),
 );
-const StyledLayout = styled.div<{ isAuthMode?: boolean }>`
-  /* mauri: when auth modal is showing, force cream background regardless of OS dark/light mode */
-  background: ${({ isAuthMode }) =>
-    isAuthMode ? '#FAF9F6' : themeCssVariables.background.noisy};
+import { useShowFullscreen } from '@/ui/layout/fullscreen/hooks/useShowFullscreen';
+import { useShowAuthModal } from '@/ui/layout/hooks/useShowAuthModal';
+import { NAVIGATION_DRAWER_CONSTRAINTS } from '@/ui/layout/resizable-panel/constants/NavigationDrawerConstraints';
+import { useIsMobile } from '@/ui/utilities/responsive/hooks/useIsMobile';
+import { styled } from '@linaria/react';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { Outlet } from 'react-router-dom';
+import { useScreenSize } from 'twenty-ui/utilities';
+import { ThemeContext, themeCssVariables } from 'twenty-ui/theme-constants';
+const StyledLayout = styled.div`
+  background: ${themeCssVariables.background.noisy};
   display: flex;
   flex-direction: column;
   height: 100dvh;
@@ -63,16 +61,6 @@ const StyledMainContainer = styled.div`
   overflow: hidden;
 `;
 
-// mauri: wrapper for auth view — background now handled by StyledLayout isAuthMode prop
-// mauri: removed position absolute and z-index, those caused 1-3px edge bleed lines
-const StyledAuthBackground = styled.div`
-  background-color: transparent;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: row;
-  min-height: 0;
-`;
-
 export const DefaultLayout = () => {
   const isMobile = useIsMobile();
   const isSettingsPage = useIsSettingsPage();
@@ -84,8 +72,7 @@ export const DefaultLayout = () => {
   return (
     <>
       <FileUploadProvider>
-        {/* mauri: isAuthMode forces cream background over Twenty's dark noisy texture */}
-        <StyledLayout isAuthMode={showAuthModal}>
+        <StyledLayout>
           <AppErrorBoundary FallbackComponent={AppFullScreenErrorFallback}>
             <InformationBannerIsImpersonating />
             <LayoutCustomizationBar />
@@ -116,8 +103,7 @@ export const DefaultLayout = () => {
                   </StyledNavigationDrawerWrapper>
                 )}
                 {showAuthModal ? (
-                  // mauri: wrapped auth view in light background container
-                  <StyledAuthBackground>
+                  <>
                     <StyledMainContainer>
                       <Suspense fallback={null}>
                         <BackgroundMockPage />
@@ -130,7 +116,7 @@ export const DefaultLayout = () => {
                         </AuthModal>
                       </LayoutGroup>
                     </AnimatePresence>
-                  </StyledAuthBackground>
+                  </>
                 ) : (
                   <StyledMainContainer>
                     <AppErrorBoundary FallbackComponent={AppPageErrorFallback}>

@@ -1,5 +1,19 @@
 import { styled } from '@linaria/react';
+import { t } from '@lingui/core/macro';
+import {
+  IconBuildingSkyscraper,
+  IconDotsVertical,
+  IconLayoutSidebarRight,
+  IconPlus,
+  TintedIconTile,
+} from 'twenty-ui/display';
+import { Button, LightIconButton } from 'twenty-ui/input';
 
+import { BackgroundMockTable } from '@/sign-in-background-mock/components/BackgroundMockTable';
+import { BackgroundMockViewBar } from '@/sign-in-background-mock/components/BackgroundMockViewBar';
+import { PageBody } from '@/ui/layout/page/components/PageBody';
+import { PageContainer } from '@/ui/layout/page/components/PageContainer';
+import { PageHeader } from '@/ui/layout/page/components/PageHeader';
 
 const StyledTableContainer = styled.div`
   display: flex;
@@ -12,19 +26,38 @@ const StyledTableContainer = styled.div`
 
 export const BackgroundMockPage = () => {
   return (
-    // mauri: replaced Twenty mock CRM background with Mauri beehive image
-    // mauri: background color uses Twenty's light theme background so bees are visible
-    // mauri: image positioned right-center so beehive is not cropped on left
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        backgroundColor: '#f1f1f1',
-        backgroundImage: 'url(/images/mauri-login-bg.png)',
-        backgroundSize: 'contain',
-        backgroundPosition: 'left bottom',
-        backgroundRepeat: 'no-repeat',
-      }}
-    />
+    <PageContainer>
+      <PageHeader
+        title={t`Companies`}
+        Icon={() => (
+          <TintedIconTile Icon={IconBuildingSkyscraper} color="blue" />
+        )}
+      >
+        <Button
+          Icon={IconPlus}
+          title={t`New Company`}
+          variant="primary"
+          accent="default"
+          size="small"
+        />
+        <LightIconButton
+          Icon={IconDotsVertical}
+          accent="tertiary"
+          size="small"
+        />
+        <Button
+          Icon={IconLayoutSidebarRight}
+          variant="secondary"
+          accent="default"
+          size="small"
+        />
+      </PageHeader>
+      <PageBody>
+        <StyledTableContainer>
+          <BackgroundMockViewBar />
+          <BackgroundMockTable />
+        </StyledTableContainer>
+      </PageBody>
+    </PageContainer>
   );
 };

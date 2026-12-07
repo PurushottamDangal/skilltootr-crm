@@ -3,33 +3,31 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- mauri: replaced Twenty favicon with Mauri logo -->
     <link
       rel="icon"
-      type="image/png"
-      href="/images/mauri-logo.png"
+      type="image/x-icon"
+      href="/images/icons/android/android-launchericon-48-48.png"
       data-rh="true"
     />
-    <!-- mauri: replaced apple touch icon with Mauri logo -->
-    <link rel="apple-touch-icon" href="/images/mauri-logo.png" />
+    <link rel="apple-touch-icon" href="/images/icons/ios/192.png" />
     <link rel="manifest" href="/manifest.json" />
 
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Mauri — Your business, organized." />
+    <meta name="description" content="A modern open-source CRM" />
     <meta
       property="og:image"
-      content="/images/mauri-social-card.png"
+      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
     />
-    <meta property="og:description" content="Mauri — Your business, organized." />
-    <meta property="og:title" content="Mauri CRM" />
+    <meta property="og:description" content="A modern open-source CRM" />
+    <meta property="og:title" content="Twenty" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="/images/mauri-social-card.png"
+      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
     />
 
-    <meta name="twitter:description" content="Mauri — Your business, organized." />
-    <meta name="twitter:title" content="Mauri CRM" />
+    <meta name="twitter:description" content="A modern open-source CRM" />
+    <meta name="twitter:title" content="Twenty" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
@@ -39,7 +37,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&display=swap"
     />
 
-    <title>Mauri CRM</title>
+    <title>Twenty</title>
     <!-- BEGIN: Twenty Config -->
     <script id="twenty-env-config">
       window._env_ = {
@@ -72,11 +70,6 @@
         --theme-dark-background-tertiary: #1d1d1d;
         /* THEME_LIGHT.background.tertiary */
         --theme-light-background-tertiary: #f1f1f1;
-
-        /* mauri: remove dark backdrop on login page */
-        [data-testid="modal-backdrop"] {
-        background: transparent !important;
-}
       }
 
       @media (prefers-color-scheme: dark) {

@@ -57,8 +57,7 @@ export const Logo = ({
   onClick,
 }: LogoProps) => {
   const { redirectToDefaultDomain } = useRedirectToDefaultDomain();
-  // mauri: replaced default Twenty launcher icon with Mauri logo
-  const defaultPrimaryLogoUrl = `${window.location.origin}/images/mauri-logo.png`;
+  const defaultPrimaryLogoUrl = `${window.location.origin}/images/icons/android/android-launchericon-192-192.png`;
 
   const primaryLogoUrl = getImageAbsoluteURI({
     imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
