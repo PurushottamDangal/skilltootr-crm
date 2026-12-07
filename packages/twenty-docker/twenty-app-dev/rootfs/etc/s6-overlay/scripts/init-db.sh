@@ -4,6 +4,28 @@ set -e
 step_start() { echo "==> START $1"; }
 step_done() { echo "==> DONE"; }
 
+run_psql() {
+  psql "$PG_DATABASE_URL" -tAc "$1"
+}
+
+has_core_workspace_table() {
+  run_psql "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'core' AND table_name = 'workspace')"
+}
+
+reset_corrupt_core_schema_if_needed() {
+  if [ "$(has_core_workspace_table)" = "t" ]; then
+    return
+  fi
+
+  has_core_schema=$(run_psql \
+    "SELECT EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'core')")
+
+  if [ "$has_core_schema" = "t" ]; then
+    echo "WARNING: Incomplete database detected (core schema exists without workspace table). Resetting core schema..."
+    run_psql "DROP SCHEMA IF EXISTS core CASCADE"
+  fi
+}
+
 # Wait for PostgreSQL to be ready (timeout after 60s)
 step_start "Waiting for PostgreSQL"
 TRIES=0
@@ -30,13 +52,18 @@ su-exec postgres psql -h localhost -tc \
 # Run Twenty database setup and migrations
 cd /app/packages/twenty-server
 
-has_schema=$(PGPASSWORD=twenty psql -h localhost -U twenty -d default -tAc \
-  "SELECT EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'core')")
+reset_corrupt_core_schema_if_needed
 
-if [ "$has_schema" = "f" ]; then
+if [ "$(has_core_workspace_table)" = "f" ]; then
   step_start "Running initial database setup and migrations"
   yarn database:init:prod
   step_done
+fi
+
+if [ "$(has_core_workspace_table)" = "f" ]; then
+  echo "ERROR: Database initialization failed — core.workspace table was not created."
+  echo "Wipe the database volume and restart: docker compose down -v"
+  exit 1
 fi
 
 step_start "Flushing cache"
@@ -58,7 +85,7 @@ fi
 step_done
 
 # Only seed on first boot — check if the dev workspace already exists
-has_workspace=$(PGPASSWORD=twenty psql -h localhost -U twenty -d default -tAc \
+has_workspace=$(run_psql \
   "SELECT EXISTS (SELECT 1 FROM core.workspace WHERE id = '20202020-1c25-4d02-bf25-6aeccf7ea419')")
 
 if [ "$has_workspace" = "f" ]; then

@@ -67,14 +67,14 @@ COPY ./packages/twenty-ui /app/packages/twenty-ui
 COPY ./packages/twenty-shared /app/packages/twenty-shared
 COPY ./packages/twenty-sdk /app/packages/twenty-sdk
 COPY ./packages/twenty-client-sdk /app/packages/twenty-client-sdk
-RUN npx nx run twenty-front:lingui:extract && \
-    npx nx run twenty-front:lingui:compile
-# To skip the memory-intensive frontend build, pre-build on the host:
-#   npx nx build twenty-front
-# The check below will use packages/twenty-front/build/ if it already exists.
+# Pre-build on the host to skip this slow step under amd64 emulation:
+#   npx nx run twenty-front:lingui:extract && npx nx run twenty-front:lingui:compile && npx nx build twenty-front
+# build-and-push.sh does this automatically before docker build.
 RUN if [ -d /app/packages/twenty-front/build ]; then \
-      echo "Using pre-built frontend from host"; \
+      echo "Using pre-built frontend from host, skipping lingui and build"; \
     else \
+      npx nx run twenty-front:lingui:extract && \
+      npx nx run twenty-front:lingui:compile && \
       NODE_OPTIONS="--max-old-space-size=8192" npx nx build twenty-front; \
     fi
 

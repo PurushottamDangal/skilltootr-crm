@@ -4,7 +4,8 @@ services:
   server:
     build:
       context: ../..
-      dockerfile: Dockerfile
+      dockerfile: packages/twenty-docker/twenty/Dockerfile
+      target: twenty
     volumes:
       - server-local-data:/app/packages/twenty-server/.local-storage
     ports:
@@ -47,7 +48,8 @@ services:
   worker:
     build:
       context: ../..
-      dockerfile: Dockerfile
+      dockerfile: packages/twenty-docker/twenty/Dockerfile
+      target: twenty
     volumes:
       - server-local-data:/app/packages/twenty-server/.local-storage
     command: ["yarn", "worker:prod"]
