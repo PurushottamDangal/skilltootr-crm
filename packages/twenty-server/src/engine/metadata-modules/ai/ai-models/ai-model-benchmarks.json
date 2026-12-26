@@ -1,6 +1,6 @@
 {
   "source": "artificialanalysis.ai",
-  "measuredAt": "2026-12-17",
+  "measuredAt": "2026-12-26",
   "models": {
     "gpt-4.1": {
       "outputTokensPerSecond": 129,
